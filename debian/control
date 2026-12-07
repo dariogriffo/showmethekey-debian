@@ -1,0 +1,25 @@
+Source: showmethekey
+Section: utils
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkgconf | pkg-config, gettext,
+ libglib2.0-dev-bin, libgtk-4-bin, libgtk-4-dev, libadwaita-1-dev (>= 1.5~beta),
+ libinput-dev, libevdev-dev, libudev-dev, libjson-glib-dev, libxkbcommon-dev,
+ libxkbregistry-dev, libx11-dev
+Standards-Version: 4.6.2
+Homepage: https://showmethekey.alynx.one/
+Rules-Requires-Root: no
+
+Package: showmethekey
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, pkexec | policykit-1
+Description: show the keys you type on screen, on Wayland and X11
+ Show Me The Key displays the keys you press in a floating, optionally
+ click-through window, for screencasts, streams and tutorials. It is a
+ screenkey alternative that reads key events through libinput instead of the
+ display server, so it works under every Wayland compositor as well as X11.
+ .
+ Launch it from the application menu ("Show Me The Key") or run
+ showmethekey-gtk. Reading /dev/input needs root: the app starts its
+ showmethekey-cli backend through pkexec, so polkit asks for an
+ administrator password when you turn it on.

@@ -1,0 +1,19 @@
+Source: showmethekey
+Section: utils
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Homepage: https://showmethekey.alynx.one/
+Package: showmethekey
+Version: showmethekey_VERSION-BUILD_VERSION~griffo
+Architecture: SUPPORTED_ARCHITECTURES
+Depends: SHOWMETHEKEY_DEPENDS
+Description: show the keys you type on screen, on Wayland and X11
+ Show Me The Key displays the keys you press in a floating, optionally
+ click-through window, for screencasts, streams and tutorials. It is a
+ screenkey alternative that reads key events through libinput instead of the
+ display server, so it works under every Wayland compositor as well as X11.
+ .
+ Launch it from the application menu ("Show Me The Key") or run
+ showmethekey-gtk. Reading /dev/input needs root: the app starts its
+ showmethekey-cli backend through pkexec, so polkit asks for an
+ administrator password when you turn it on.
