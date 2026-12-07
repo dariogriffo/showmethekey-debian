@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+%:
+	dh $@
+
+# The GUI starts the backend as `/usr/bin/pkexec /usr/bin/showmethekey-cli`
+override_dh_auto_configure:
+	@case "$(DEB_HOST_ARCH)" in \
+		amd64|arm64) ;; \
+		*) echo "Unsupported architecture: $(DEB_HOST_ARCH)"; exit 1 ;; \
+	esac
+	dh_auto_configure -- -Dpkexec_path=/usr/bin/pkexec
+
+# The license is in /usr/share/doc/showmethekey/copyright
+override_dh_auto_install:
+	dh_auto_install
+	rm -rf debian/showmethekey/usr/share/licenses
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
